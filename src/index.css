@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+@layer base {
+  :root {
+    --background: 355 100% 97%;
+    --foreground: 340 80% 20%;
+    --card: 0 0% 100%;
+    --card-foreground: 340 80% 20%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 340 80% 20%;
+    --primary: 340 95% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 355 100% 90%;
+    --secondary-foreground: 340 80% 20%;
+    --muted: 0 0% 85%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 355 100% 85%;
+    --accent-foreground: 340 80% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 355 100% 88%;
+    --input: 355 100% 92%;
+    --ring: 340 95% 45%;
+    --chart-1: 340 95% 45%;
+    --chart-2: 355 100% 75%;
+    --chart-3: 0 0% 95%;
+    --chart-4: 340 80% 20%;
+    --chart-5: 355 100% 60%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px);
+  }
+  50% {
+    transform: translateY(-20px) translateX(10px);
+  }
+}
+
+@keyframes heartBeat {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.1);
+  }
+  50% {
+    transform: scale(1);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@layer utilities {
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-heart-beat {
+    animation: heartBeat 1.5s ease-in-out infinite;
+  }
+}
